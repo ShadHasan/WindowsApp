@@ -1,0 +1,52 @@
+##  One time setup
+```
+# 1. Create a group for all app users and add your users to it
+sudo groupadd sshbox
+
+
+# 2. Create the directory structure
+# sudo mkdir -p /srv/sshbox/{shared_files,inboxes/alice,inboxes/bob}  ## sample for multiple directory
+sudo mkdir -p /srv/sshbox/shared_files
+sudo touch /srv/sshbox/chat.log
+
+# 3. Set group ownership
+sudo chown -R root:sshbox /srv/sshbox
+
+# 4. Group chat & shared files: everyone in 'sshbox' can read/write
+sudo chmod 2775 /srv/sshbox/shared_files
+sudo chmod 664 /srv/sshbox/chat.log
+```
+
+## For new user
+
+sudo usermod -aG sshbox <user>
+sudo mkdir -p /srv/sshbox/inboxes/<user>
+
+# 5. Blind Drop Box trick (drwx-wx--- = 2730):
+# Owner has full access (rwx); other 'sshbox' users can drop files (-wx) but CANNOT list or read them!
+sudo chown <user>:sshbox /srv/sshbox/inboxes/<user>
+sudo chmod 2730 /srv/sshbox/inboxes/<user>
+
+Below is illustration for alice and bob
+
+```
+sudo usermod -aG sshbox alice
+sudo mkdir -p /srv/sshbox/inboxes/alice
+
+# 5. Blind Drop Box trick (drwx-wx--- = 2730):
+# Owner has full access (rwx); other 'sshbox' users can drop files (-wx) but CANNOT list or read them!
+sudo chown alice:sshbox /srv/sshbox/inboxes/alice
+sudo chmod 2730 /srv/sshbox/inboxes/alice
+```
+
+```
+sudo usermod -aG sshbox bob
+sudo mkdir -p /srv/sshbox/inboxes/bob
+
+# 5. Blind Drop Box trick (drwx-wx--- = 2730):
+# Owner has full access (rwx); other 'sshbox' users can drop files (-wx) but CANNOT list or read them!
+
+sudo chown bob:sshbox /srv/sshbox/inboxes/bob
+sudo chmod 2730 /srv/sshbox/inboxes/bob
+```
+
