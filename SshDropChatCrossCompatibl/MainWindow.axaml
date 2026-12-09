@@ -1,0 +1,85 @@
+﻿<Window x:Class="SshDropChatCrossCompatibl.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		WindowStartupLocation="CenterScreen"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="12" RowDefinitions="Auto,*">
+
+        <!-- Top Connection Bar -->
+        <Border Grid.Row="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Text="Host:" VerticalAlignment="Center"/>
+                <TextBox x:Name="HostBox" Text="192.168.1.10" Width="120"/>
+
+                <TextBlock Text="User:" VerticalAlignment="Center"/>
+                <TextBox x:Name="UserBox" Text="alice" Width="90"/>
+
+                <TextBlock Text="Password:" VerticalAlignment="Center"/>
+                <TextBox x:Name="PassBox" PasswordChar="•" Width="110"/>
+
+                <Button x:Name="ConnectBtn" Content="Connect" Click="ConnectBtn_Click"/>
+                <TextBlock x:Name="StatusText" Text="Disconnected" Foreground="Gray" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Workspace Tabs -->
+        <TabControl x:Name="MainTabs" Grid.Row="1" IsEnabled="False">
+            <!-- TAB 1: GROUP CHAT -->
+            <TabItem Header="Group Chat">
+                <Grid Margin="8" RowDefinitions="*,Auto">
+                    <ListBox x:Name="ChatList" Grid.Row="0" Margin="0,0,0,8"/>
+                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+                        <TextBox x:Name="ChatInput" Grid.Column="0" Watermark="Type a message..." KeyDown="ChatInput_KeyDown"/>
+                        <Button Content="Send" Grid.Column="1" Width="80" Margin="8,0,0,0" Click="SendChat_Click"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: NOTES & DMs -->
+            <TabItem Header="Notes &amp; DMs">
+                <Grid Margin="8" ColumnDefinitions="260,*">
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0" Spacing="6">
+                        <TextBlock Text="Recipient (blank = Self-Note):" FontWeight="SemiBold"/>
+                        <TextBox x:Name="RecipientBox"/>
+                        <TextBlock Text="Message / Note:" FontWeight="SemiBold"/>
+                        <TextBox x:Name="NoteInput" Height="180" TextWrapping="Wrap" AcceptsReturn="True"/>
+                        <Button Content="Drop Message" Click="SendNote_Click"/>
+                    </StackPanel>
+
+                    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+                        <Button Content="Refresh My Inbox &amp; Self-Notes" HorizontalAlignment="Left" Margin="0,0,0,8" Click="RefreshNotes_Click"/>
+                        <ListBox x:Name="NotesList" Grid.Row="1"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: FILE DROP BOX -->
+            <TabItem Header="File Drop Box">
+                <Grid Margin="8" RowDefinitions="Auto,*">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+                        <TextBlock Text="Target User (blank = Shared):" VerticalAlignment="Center"/>
+                        <TextBox x:Name="FileTargetBox" Width="110"/>
+                        <Button Content="Upload File..." Click="UploadFile_Click"/>
+                        <Button Content="Refresh File List" Click="RefreshFiles_Click"/>
+                        <Button Content="Download Selected" Click="DownloadFile_Click"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1" ColumnDefinitions="*,*">
+                        <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" Padding="6" Margin="0,0,6,0">
+                            <Grid RowDefinitions="Auto,*">
+                                <TextBlock Text="Shared Drop Box" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <ListBox x:Name="SharedFilesList" Grid.Row="1"/>
+                            </Grid>
+                        </Border>
+                        <Border Grid.Column="1" BorderBrush="#CCCCCC" BorderThickness="1" Padding="6" Margin="6,0,0,0">
+                            <Grid RowDefinitions="Auto,*">
+                                <TextBlock Text="My Private Drop Box" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <ListBox x:Name="PrivateFilesList" Grid.Row="1"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
