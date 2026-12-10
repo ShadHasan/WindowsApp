@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\WindowsAppViaAI\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj": {}
+    "F:\\WindowsAppViaAI\\WindowsApp\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj": {}
   },
   "projects": {
-    "F:\\WindowsAppViaAI\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj": {
+    "F:\\WindowsAppViaAI\\WindowsApp\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\WindowsAppViaAI\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj",
+        "projectUniqueName": "F:\\WindowsAppViaAI\\WindowsApp\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj",
         "projectName": "SshDropChatCrossCompatibl",
-        "projectPath": "F:\\WindowsAppViaAI\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj",
+        "projectPath": "F:\\WindowsAppViaAI\\WindowsApp\\SshDropChatCrossCompatibl\\SshDropChatCrossCompatibl.csproj",
         "packagesPath": "C:\\Users\\shad-personal\\.nuget\\packages\\",
-        "outputPath": "F:\\WindowsAppViaAI\\SshDropChatCrossCompatibl\\obj\\",
+        "outputPath": "F:\\WindowsAppViaAI\\WindowsApp\\SshDropChatCrossCompatibl\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\shad-personal\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -92,15 +92,19 @@
           "warn": true,
           "downloadDependencies": [
             {
-              "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
               "version": "[10.0.12, 10.0.12]"
             },
             {
-              "name": "Microsoft.NETCore.App.Host.linux-x64",
+              "name": "Microsoft.NETCore.App.Host.win-x64",
               "version": "[10.0.12, 10.0.12]"
             },
             {
-              "name": "Microsoft.NETCore.App.Runtime.linux-x64",
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[10.0.12, 10.0.12]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
               "version": "[10.0.12, 10.0.12]"
             }
           ],
@@ -387,7 +391,7 @@
         }
       },
       "runtimes": {
-        "linux-x64": {
+        "win-x64": {
           "#import": []
         }
       }

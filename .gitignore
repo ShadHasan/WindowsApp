@@ -16,3 +16,7 @@ SampleApp/*
 SshDropChat
 SshDropChat/*
 
+*/publish-win/*
+*/publish-win
+
+*.zip
